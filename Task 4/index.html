@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 4 - Dynamic Color Changer</title>
+    <style>
+      * {
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+        padding: 0;
+        margin: 0;
+      }
+
+      .body {
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: background-color 0.5s ease;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.15);
+        color: Black;
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+
+      .color-dis {
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 6px 12px;
+        border-radius: 6px;
+        backdrop-filter: blur(4px);
+        transition: color 0.3s ease, background-color 0.3s ease;
+      }
+      .cpy-btn {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 15px;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 3px 8px;
+        border-radius: 6px;
+        backdrop-filter: blur(4px);
+        transition: color 0.3s ease, background-color 0.3s ease;
+      }
+      .copied-msg {
+        opacity: 0;
+        font-size: 0.9rem;
+        margin-top: 6px;
+      }
+      .show {
+        opacity: 1;
+      }
+    </style>
+    <script>
+      let currentColor = "#ffffff";
+      function handleChange() {
+        const el = document.querySelector(".body");
+        const display = document.getElementById("display-color");
+
+        const randomColor = `#${Math.floor(Math.random() * 16777215).toString(
+          16
+        )}`;
+        currentColor = randomColor;
+
+        el.style.backgroundColor = randomColor;
+
+        display.textContent = ` ${randomColor}`;
+      }
+
+      function copy() {
+        navigator.clipboard.writeText(currentColor);
+        const el = document.querySelector(".copied-msg");
+        el.classList.add("show");
+        el.textContent = "Copied!";
+        setTimeout(() => el.classList.remove("show"), 1000);
+      }
+    </script>
+  </head>
+  <body>
+    <div class="body">
+      <p class="color-dis">Color:<span id="display-color"></span></p>
+      <button class="btn" onclick="handleChange()">Change Color</button>
+      <button class="cpy-btn" onclick="copy()">Copy Color</button>
+      <p class="copied-msg"></p>
+    </div>
+  </body>
+</html>
